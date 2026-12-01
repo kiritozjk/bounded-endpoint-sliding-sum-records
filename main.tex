@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{A rigorous bounded-endpoint record asymptotic for sliding sums}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Godr\`eche and Luck (2020), Eq.~(7.8), predicted a first-order correction to the record probability of fixed-width moving sums for a bounded parent distribution with a power-law upper edge. We prove the prediction, including its explicit gamma-function coefficient, by reducing the correction to the two lowest adjacent cyclic deficit sums. An elementary blocking argument controls the avoidance of remote extremes, and the remaining configurations are negligible at the correction scale. The theorem also applies to atomless laws with regularly varying endpoint probabilities, without a density or a pure-power assumption.
+\end{abstract}
+
+\section{Statement}
+Let $X_1,X_2,\ldots$ be iid atomless real random variables with finite essential upper endpoint $b$. For a fixed integer $p\ge2$, define
+\[
+Y_j=\sum_{k=0}^{p-1}X_{j-k},\quad
+Q_n^{(p)}=\Prob(Y_n>\max_{p\le j<n}Y_j).
+\]
+Write $D_i=b-X_i\ge0$ and $H(t)=\Prob(D_i\le t)$. Assume regular variation at zero with index $a>0$:
+\[
+\lim_{t\downarrow0}H(st)/H(t)=s^a\quad(s>0).
+\]
+An endpoint density proportional to $t^{a-1}$ meets this hypothesis.
+
+\begin{theorem}
+For fixed $p\ge2$ and $a>0$ as above,
+\begin{align}
+nQ_n^{(p)}&=1+K(p,a)n^{-1/p}+o(n^{-1/p}),\label{eq:main}\\
+K(p,a)&=\frac{\Gamma(1/p)\Gamma(2a)\Gamma(pa)^{1+1/p}}
+{(pa)^{1-1/p}\Gamma(a)^2\Gamma((p+1)a)}.
+\end{align}
+\end{theorem}
+
+This is the coefficient predicted by Godr\`eche and Luck \cite{gl}, arXiv v2, Sec.~7.2.3, Eq.~(7.8). Their heuristic for the correction uses Eq.~(7.5); the coefficient itself is prior work. The new claim here is a rigorous derivation and the extension to regularly varying endpoint probabilities. No density, lower bound on $X_i$, or restriction on its slowly varying factor is required. This is complementary to the subexponential result in \cite{r01}.
+
+\section{Cyclic reduction and endpoint probabilities}
+For $n>2p$, use indices modulo $n$ and set $T_i=\sum_{k=0}^{p-1}D_{i-k}$. Distinct cyclic sums are unequal almost surely: condition on all coordinates except one in their symmetric difference, whose law is atomless. Define
+\[
+A_n=\sum_{i=1}^n {\bf1}\{T_i<T_{i-r}\text{ for }1\le r\le n-p\}.
+\]
+The compared windows are precisely the earlier complete windows in the linear order ending at $i$. Rotation invariance gives $\E A_n=nQ_n^{(p)}$. The smallest cyclic sum qualifies. A qualifying sum of rank $r$ (smallest rank one) must have its $r-1$ smaller sums among the next $p-1$ indices, so $1\le A_n\le p$.
+
+Put
+\[
+q(t)=\Prob(T_0\le t),\qquad G(t)=\Prob(T_1<T_0\le t).
+\]
+Conditional on $D\le t$, the distribution of $D/t$ converges weakly to the distribution on $[0,1]$ with CDF $x^a$. Independent coordinates retain product weak convergence. The boundaries of the limiting sum and order events have zero measure under the product of the beta densities $ax^{a-1}$. The first event requires all $p$ deficits $\le t$; the second requires all $p+1$ deficits in the pair $\le t$. Consequently
+\begin{align}
+q(t)&\sim B H(t)^p,& B&=\frac{\Gamma(a+1)^p}{\Gamma(pa+1)},\label{eq:q}\\
+G(t)&\sim C H(t)^{p+1},&
+C&=\frac{\Gamma(a+1)^{p-1}\Gamma(2a+1)}
+{2\Gamma((p+1)a+1)}.\label{eq:g}
+\end{align}
+For completeness, $B$ is the Dirichlet integral over the simplex where $p$ limiting deficits sum to at most one. For $C$, condition on the sum $s$ of the $p-1$ shared limiting deficits. On $0<s<1$ its density is
+$\Gamma(a+1)^{p-1}s^{(p-1)a-1}/\Gamma((p-1)a)$.
+The two end deficits are independent and must both be at most $1-s$ with the second smaller than the first, an event of probability $(1-s)^{2a}/2$. Integration yields \eqref{eq:g}.
+
+\section{Adjacent ranks give the leading correction}
+Choose $h_n$ with $q(h_n)=M\log(n)/n$ for a sufficiently large fixed $M$; continuity of $q$ ensures existence for large $n$, and $h_n\to0$. Among $\lfloor n/p\rfloor$ disjoint windows, the number with deficit sum $\le h_n$ is binomial with mean asymptotic to $M\log(n)/p$. A Chernoff bound for fewer than $p$ successes, with $M$ large enough, gives
+\[
+\Prob(T_{(p)}>h_n)=o(n^{-1/p}).
+\]
+Here $T_{(p)}$ is the $p$-th smallest cyclic sum.
+
+If a rank at least three qualifies and $T_{(p)}\le h_n$, three distinct windows in a span of $p$ consecutive window indices must be at most $h_n$. Their union contains at least $p+2$ distinct deficits, all at most $h_n$. There are $O_p(n)$ such triples. Likewise, if rank two qualifies but the smaller window lies at forward distance $k\ge2$ (and $k\le p-1$), the union of the pair contains at least $p+2$ deficits. Using \eqref{eq:q}, the probability of these exceptional configurations, up to constants depending only on $p$, is bounded by
+\begin{align*}
+nH(h_n)^{p+2}+o(n^{-1/p})
+&=O\!\left(n^{-2/p}(\log n)^{1+2/p}\right)\\
+&\quad+o(n^{-1/p})
+=o(n^{-1/p}).
+\end{align*}
+Since the count is bounded by $p$, the same error controls their contribution to its expectation. The sole leading contribution is the adjacent ordered pair:
+\begin{equation}
+\E A_n-1=n\Prob(T_1<T_0,\ T_j>T_0\ \forall j\ne0,1)
++o(n^{-1/p}).\label{eq:pair}
+\end{equation}
+
+\section{Remote avoidance without an independence approximation}
+The adjacent pair uses a set $U$ of $p+1$ deficits. Call a window remote if it uses no coordinate in $U$, and let $R_n(t)$ be the probability that all remote sums exceed $t$. These windows use variables independent of the pair. All other windows except the pair itself are local; each uses at least one new deficit, since only the two pair windows are contained in $U$. There are $O_p(1)$ local windows. Conditional on the pair variables, a local sum $\le t$ requires its new deficit $\le t$; the conditional probability of any such local hit is at most $O_p(H(t))$.
+
+For $T_0\le h_n$ the error in deleting the local avoidance condition from \eqref{eq:pair} is thus bounded by $O_p(nH(h_n)G(h_n))=o(n^{-1/p})$, by \eqref{eq:q}--\eqref{eq:g}. For large $n$ there are at least $c_p n$ disjoint remote windows for a positive constant $c_p$. Therefore
+\begin{equation}
+R_n(t)\le \exp(-c_p n q(t))\qquad(t\ge0).\label{eq:envelope}
+\end{equation}
+For $T_0>h_n$, the error is bounded by $nR_n(h_n)=o(n^{-1/p})$ after increasing the fixed $M$ if needed. We obtain the Lebesgue--Stieltjes integral identity
+\begin{equation}
+\E A_n-1=n\int R_n(t)\,dG(t)+o(n^{-1/p}).\label{eq:int}
+\end{equation}
+
+Fix $z>0$ and choose $t_n(z)$ so that $q(t_n(z))=z/n$. We prove
+\begin{equation}
+R_n(t_n(z))\longrightarrow e^{-z}.\label{eq:poisson}
+\end{equation}
+Partition the linearly ordered remote window indices into blocks of $d=\lfloor\sqrt n\rfloor$ consecutive indices, with $p-1$ discarded indices between blocks; discard the final partial block. Since only $O_p(1)$ starts were excluded by $U$, at most $O_p(n/d+d)$ starts are discarded. The probability of a hit among discarded starts is $O_p((n/d+d)z/n)=o(1)$. The kept blocks use disjoint coordinates and are independent.
+
+In a block, the probability of at least one hit is $dq(t)$ minus a nonnegative error bounded by the sum of pairwise intersections (Bonferroni). Overlapping pairs require at least $p+1$ deficits $\le t$, and there are $O_p(d)$ of them. Disjoint pairs have probability $q(t)^2$ each. The error per block is therefore
+\[
+O_p(dH(t)^{p+1}+d^2q(t)^2).
+\]
+At $t=t_n(z)$, \eqref{eq:q} gives total error over blocks
+$O_p(nH(t)^{p+1}+ndq(t)^2)=o(1)$. The sum of block hit probabilities tends to $z$ and their maximum tends to zero. The product of their avoidance probabilities tends to $e^{-z}$, which also holds with the discarded indices restored. This proves \eqref{eq:poisson}. No asymptotic independence of overlapping windows was assumed.
+
+\section{The correction coefficient}
+Set $\beta=1+1/p$. Both $R_n(t)$ and $G(t)$ are constant on level sets of the continuous CDF $q$: if $q(t_1)=q(t_2)$, no cyclic sum has probability mass in $(t_1,t_2]$. Define the subdistribution
+\[
+L(v)=\Prob(T_1<T_0,\ q(T_0)\le v),\qquad 0\le v\le1.
+\]
+By the continuous probability integral transform and \eqref{eq:q}--\eqref{eq:g},
+$L(v)\sim C B^{-\beta}v^\beta$ as $v\downarrow0$. Moreover $L(v)\le C_0 v^\beta$ for all $v\in[0,1]$ with a finite constant $C_0$.
+
+Introduce the finite measures $\mu_n$ on $[0,\infty)$ with CDF
+$\mu_n([0,z])=n^\beta L(\min(z/n,1))$.
+On each compact interval the CDFs converge to $C B^{-\beta}z^\beta$. Writing $R_n(t)$ as a function of $v=q(t)$ (with the natural endpoint values), \eqref{eq:poisson} gives convergence of the integrand at $v=z/n$ to $e^{-z}$. Monotonicity in $z$ and continuity of the limit give uniform convergence on compacts. Weak convergence on finite intervals then gives convergence of the corresponding integrals there. By \eqref{eq:envelope}, the tail beyond $L_0$ is uniformly bounded by
+\[
+C_0\sum_{k\ge\lfloor L_0\rfloor} e^{-c_p k}(k+1)^\beta,
+\]
+which vanishes as $L_0\to\infty$. It follows that
+\[
+n^\beta\int R_n(t)\,dG(t)
+\longrightarrow C B^{-\beta}\int_0^\infty e^{-z}\,d(z^\beta)
+=C B^{-\beta}\Gamma(\beta+1).
+\]
+Together with \eqref{eq:int} this proves \eqref{eq:main}, since
+\[
+C B^{-\beta}\Gamma(\beta+1)
+=\frac{\Gamma(1/p)\Gamma(2a)\Gamma(pa)^{1+1/p}}
+{(pa)^{1-1/p}\Gamma(a)^2\Gamma((p+1)a)}.
+\]
+The last equality follows from $\Gamma(x+1)=x\Gamma(x)$.
+
+\section{Checks, scope and prior art}
+The accompanying \texttt{verify.py} independently checks the cyclic identity and the rank-count characterization on 2,100 integer configurations, and compares the beta-integral and source gamma expressions for 36 parameter pairs. These checks are supplementary; the analytic proof establishes the limit. In the uniform-parent case $p=2,a=1$ the coefficient is $\sqrt{\pi}/(2\sqrt2)$, consistent with the original formula. The power $1/p$ is fixed-window, not a uniform result in growing $p$.
+
+The original work \cite{gl} provides the heuristic and special distribution calculations. The publicly documented formal proof \cite{tt} addresses a two-window finite-sample bound, not this asymptotic. A bounded literature screen by title, authors, DOI, equation number and endpoint/record terms did not locate an equivalent general rigorous derivation; it does not establish worldwide priority. No claim is made for dependent samples, atoms, an infinite upper endpoint, or the general finite-sample upper-bound conjecture.
+
+\paragraph{Attribution and rights.}
+Jingkun Zhang is the accountable human author. ChatGPT assisted literature screening, proof development, computation and drafting. Earlier Astra-assisted research informed the companion research program; AI systems are not scholarly authors. This note has undergone internal mathematical and computational checks, not external peer review. Original scholarly text is CC BY 4.0; original code is MIT, only to the extent of rights held. Third-party work is cited, not relicensed.
+
+\begin{thebibliography}{9}
+\bibitem{gl} C. Godr\`eche and J.-M. Luck, Records for the moving average of a time series, J. Stat. Mech. (2020) 023201, \href{https://doi.org/10.1088/1742-5468/ab5d08}{doi:10.1088/1742-5468/ab5d08}; arXiv:1907.07598v2, Secs.~7.2--7.4.
+\bibitem{r01} J. Zhang, The fixed-window record asymptotic of Godreche and Luck for subexponential summands, research note v0.1 (2026), \href{https://doi.org/10.5281/zenodo.24706585}{doi:10.5281/zenodo.24706585}.
+\bibitem{tt} trureturing, Godr\`eche--Luck moving-average record bound, public proof dossier, \href{https://www.trureturing.org/research/godreche-luck-2020-moving-average-record-bound/}{online record}, accessed December 1, 2026.
+\end{thebibliography}
+\end{document}

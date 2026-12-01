@@ -1,0 +1,23 @@
+{
+  "title": "A rigorous bounded-endpoint record asymptotic for sliding sums",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>A rigorous proof of Godreche and Luck (2020) Eq. (7.8), including the gamma-function coefficient of the n^(-1/p) correction, for iid atomless laws with regularly varying probabilities at a finite upper endpoint. Fixed window width p and endpoint index a>0. Adjacent cyclic extremes, elementary blocking, and a controlled Stieltjes integral. Coefficient credited to prior work; no worldwide priority or external peer-review claim.</p><p>Jingkun Zhang is the accountable human author. ChatGPT assisted research, proof and drafting. Earlier Astra-assisted research informed the program. AI collaborators are not scholarly authors.</p><p>Original scholarly text and documentation CC BY 4.0; original code MIT, only to the extent of rights held. Third-party material excluded.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "record statistics",
+    "moving sums",
+    "bounded endpoint",
+    "regular variation",
+    "probability"
+  ]
+}

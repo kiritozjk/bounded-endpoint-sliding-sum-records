@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research note and reproducibility package."
+title: "A rigorous bounded-endpoint record asymptotic for sliding sums"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/bounded-endpoint-sliding-sum-records"
+abstract: "A rigorous proof of Godreche and Luck (2020) Eq. (7.8), including the gamma-function coefficient of the n^(-1/p) correction, for iid atomless laws with regularly varying probabilities at a finite upper endpoint. Fixed window width p and endpoint index a>0. Adjacent cyclic extremes, elementary blocking, and a controlled Stieltjes integral. Coefficient credited to prior work; no worldwide priority or external peer-review claim."
